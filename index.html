@@ -349,6 +349,7 @@
 
     <!-- ==================== VIEW: UNLIMITED ONLINE TEST SYSTEM ==================== -->
     <section id="view-tests" class="view-section">
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScg-R7mDUvDGmO4wljwFjYzfEdfk5BsZYFxcdKcPN8TabjkUA/viewform?embedded=true" width="100%" height="6627" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe> 
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
         <!-- Test Setup Screen -->
         <div id="test-setup" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl border-t-4 border-gold-500">
@@ -728,20 +729,7 @@
       }
     ];
 
-    const DEFAULT_QUESTIONS = [
-      { cls: '10', subject: 'Science', q: 'रासायनिक समीकरण को संतुलित करने में किस नियम का पालन होता है?', opts: ['ऊर्जा संरक्षण', 'द्रव्यमान संरक्षण', 'संवेग संरक्षण', 'ओम का नियम'], ans: 1, exp: 'संतुलित समीकरण में अभिकारकों और उत्पादों का कुल द्रव्यमान बराबर होता है।' },
-      { cls: '10', subject: 'Science', q: 'श्वसन किस प्रकार की रासायनिक अभिक्रिया है?', opts: ['ऊष्माशोषी', 'ऊष्माक्षेपी', 'वियोजन', 'उदासीनीकरण'], ans: 1, exp: 'श्वसन में ग्लूकोज के टूटने से ऊर्जा (ऊष्मा) मुक्त होती है।' },
-      { cls: '10', subject: 'Science', q: 'शुद्ध जल का pH मान कितना होता है?', opts: ['5', '6', '7', '8'], ans: 2, exp: 'शुद्ध जल उदासीन होता है, इसलिए इसका pH मान 7 होता है।' },
-      { cls: '10', subject: 'Science', q: 'विद्युत धारा का SI मात्रक क्या है?', opts: ['वोल्ट', 'ओम', 'एम्पीयर', 'वाट'], ans: 2, exp: 'विद्युत धारा (Electric Current) का SI मात्रक एम्पीयर (A) है।' },
-      { cls: '10', subject: 'Science', q: 'मानव नेत्र के किस भाग पर वस्तु का प्रतिबिंब बनता है?', opts: ['कॉर्निया', 'पुतली', 'रेटिना', 'आइरिस'], ans: 2, exp: 'नेत्र लेंस वस्तु का वास्तविक और उल्टा प्रतिबिंब रेटिना पर बनाता है।' },
-      { cls: '10', subject: 'Mathematics', q: 'दो संख्याओं 12 और 18 का HCF क्या होगा?', opts: ['2', '3', '6', '36'], ans: 2, exp: '12 और 18 का सबसे बड़ा उभयनिष्ठ गुणनखंड (HCF) 6 है।' },
-      { cls: '10', subject: 'Mathematics', q: 'निम्न में से कौन-सी एक अपरिमेय संख्या है?', opts: ['√4', '√9', '√5', '2/3'], ans: 2, exp: '√5 का पूर्ण वर्गमूल नहीं निकलता, इसलिए यह अपरिमेय है।' },
-      { cls: '10', subject: 'Hindi', q: '‘श्रम विभाजन और जाति प्रथा’ के लेखक कौन हैं?', opts: ['महात्मा गांधी', 'भीमराव अम्बेडकर', 'प्रेमचंद', 'रामचंद्र शुक्ल'], ans: 1, exp: 'यह निबंध डॉ. भीमराव अम्बेडकर द्वारा लिखा गया है।' },
-      { cls: '12', subject: 'Physics', q: 'विद्युत आवेश का SI मात्रक क्या है?', opts: ['न्यूटन', 'कूलॉम', 'जूल', 'टेस्ला'], ans: 1, exp: 'आवेश का SI मात्रक कूलॉम (Coulomb) होता है।' },
-      { cls: '12', subject: 'Physics', q: 'एक इलेक्ट्रॉन पर कितना आवेश होता है?', opts: ['1.6×10⁻¹⁹ C', '-1.6×10⁻¹⁹ C', '9.1×10⁻³¹ C', '0 C'], ans: 1, exp: 'इलेक्ट्रॉन ऋणात्मक कण है, इसका आवेश -1.6×10⁻¹⁹ C होता है।' },
-      { cls: '10', subject: 'Social Science', q: 'बिहार का शोक किस नदी को कहा जाता है?', opts: ['गंगा', 'कोसी', 'गंडक', 'सोन'], ans: 1, exp: 'बार-बार मार्ग बदलने और बाढ़ के कारण कोसी नदी को बिहार का शोक कहते हैं।' },
-      { cls: '10', subject: 'English', q: 'Choose the correct passive voice: "He writes a letter."', opts: ['A letter is written by him.', 'A letter was written by him.', 'A letter is writing by him.', 'He is written a letter.'], ans: 0, exp: 'Simple Present tense changes to is/am/are + V3.' }
-    ];
+    const DEFAULT_QUESTIONS = [];
 
     const BOOKS_DATA = [
       { board: 'NCERT', cls: '10', subject: 'Science', title: 'NCERT Science Class 10 Textbook', link: 'https://ncert.nic.in/textbook.php' },
