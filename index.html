@@ -513,6 +513,133 @@
       </div>
     </section>
 
+    <button onclick="showSection('notes-section')" class="nav-btn">All Notes</button>
+    <section id="notes-section" style="display:none; padding: 20px;">
+  <h2>Class-Wise Notes (PDF)</h2>
+  
+  <!-- Class Filter -->
+  <select id="notes-class-select" onchange="filterNotes()" style="padding: 8px; margin-bottom: 15px;">
+    <option value="all">All Classes (Class 5–12)</option>
+    <option value="5">Class 5</option>
+    <option value="6">Class 6</option>
+    <option value="7">Class 7</option>
+    <option value="8">Class 8</option>
+    <option value="9">Class 9</option>
+    <option value="10">Class 10</option>
+    <option value="11">Class 11</option>
+    <option value="12">Class 12</option>
+  </select>
+
+  <!-- Yahan Notes Dikhenge -->
+  <div id="notes-list"></div>
+</section>
+
+   const notesData = [
+  // Class 5
+  { class: "5", subject: "Maths", title: "Class 5 Maths Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "5", subject: "Science", title: "Class 5 Science Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "5", subject: "Hindi", title: "Class 5 Hindi Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "5", subject: "English", title: "Class 5 English Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+
+  // Class 6
+  { class: "6", subject: "Maths", title: "Class 6 Maths Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "6", subject: "Science", title: "Class 6 Science Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "6", subject: "Social Science", title: "Class 6 S.St Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "6", subject: "Hindi", title: "Class 6 Hindi Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "6", subject: "English", title: "Class 6 English Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "6", subject: "Sanskrit", title: "Class 6 Sanskrit Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+
+  // Class 7
+  { class: "7", subject: "Maths", title: "Class 7 Maths Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "7", subject: "Science", title: "Class 7 Science Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "7", subject: "Social Science", title: "Class 7 S.St Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "7", subject: "Hindi", title: "Class 7 Hindi Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "7", subject: "English", title: "Class 7 English Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "7", subject: "Sanskrit", title: "Class 7 Sanskrit Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+
+  // Class 8
+  { class: "8", subject: "Maths", title: "Class 8 Maths Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "8", subject: "Science", title: "Class 8 Science Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "8", subject: "Social Science", title: "Class 8 S.St Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "8", subject: "Hindi", title: "Class 8 Hindi Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "8", subject: "English", title: "Class 8 English Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "8", subject: "Sanskrit", title: "Class 8 Sanskrit Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+
+  // Class 9
+  { class: "9", subject: "Maths", title: "Class 9 Maths Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "9", subject: "Science", title: "Class 9 Science Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "9", subject: "Social Science", title: "Class 9 S.St Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "9", subject: "Hindi", title: "Class 9 Hindi Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "9", subject: "English", title: "Class 9 English Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "9", subject: "Sanskrit", title: "Class 9 Sanskrit Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+
+  // Class 10
+  { class: "10", subject: "Maths", title: "Class 10 Maths Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "10", subject: "Science", title: "Class 10 Science Notes", drivelink: "https://drive.google.com/file/d/1uOhLrjKlRR3BZ3rbAXnHAXR5icXy549y/view?usp=drive_link" },
+  { class: "10", subject: "Social Science", title: "Class 10 S.St Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "10", subject: "Hindi", title: "Class 10 Hindi Notes", drivelink: "https://drive.google.com/file/d/1bPa3nnTQNxpKrKpojqwGonF-T6e20ouR/view?usp=drive_link" },
+  { class: "10", subject: "English", title: "Class 10 English Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "10", subject: "Sanskrit", title: "Class 10 Sanskrit Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+
+  // Class 11
+  { class: "11", subject: "Physics", title: "Class 11 Physics Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "11", subject: "Chemistry", title: "Class 11 Chemistry Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "11", subject: "Biology", title: "Class 11 Biology Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "11", subject: "Maths", title: "Class 11 Maths Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "11", subject: "History", title: "Class 11 History Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "11", subject: "Geography", title: "Class 11 Geography Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "11", subject: "Political Science", title: "Class 11 Political Science Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "11", subject: "Psychology", title: "Class 11 Psychology Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "11", subject: "Economics", title: "Class 11 Economics Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "11", subject: "Hindi", title: "Class 11 Hindi Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "11", subject: "English", title: "Class 11 English Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+
+  // Class 12
+  { class: "12", subject: "Physics", title: "Class 12 Physics Notes", drivelink: "https://drive.google.com/file/d/1MwUef38_syO1QwVNz9SAbu-ID-H0c-cG/view?usp=drive_link" },
+  { class: "12", subject: "Chemistry", title: "Class 12 Chemistry Notes", drivelink: "https://drive.google.com/file/d/1556lJsIWeShsgbHx_jkrR-AsV6Nc5PVz/view?usp=drive_link" },
+  { class: "12", subject: "Biology", title: "Class 12 Biology Notes", drivelink: "https://drive.google.com/file/d/1v4ivxbPGgCUNrac6dk8_eNC3wNxUZPPy/view?usp=drive_link" },
+  { class: "12", subject: "Maths", title: "Class 12 Maths Notes", drivelink: "YAHAN_APNA_DRIVE_LINK_PASTE_KAREIN" },
+  { class: "12", subject: "History", title: "Class 12 History Notes", drivelink: "https://drive.google.com/file/d/18gsBuiSIoQACnh2ozOuwBd1D7qU6C2BX/view?usp=drive_link" },
+  { class: "12", subject: "Geography", title: "Class 12 Geography Notes", drivelink: "https://drive.google.com/file/d/1hm__qw5DSGAsn8Q-hpzwxJB73Elf9z92/view?usp=drive_link" },
+  { class: "12", subject: "Political Science", title: "Class 12 Political Science Notes", drivelink: "https://drive.google.com/file/d/1nyOb74_FCONgJoxqnTYmrAR1-R8tuDJ8/view?usp=drive_link" },
+  { class: "12", subject: "Psychology", title: "Class 12 Psychology Notes", drivelink: "https://drive.google.com/file/d/1cCsX3csa4BdQucFU65srzGYcRlsyQBXr/view?usp=drive_link" },
+  { class: "12", subject: "Economics", title: "Class 12 Economics Notes", drivelink: "https://drive.google.com/file/d/1wZk8kDzjk8FSeQLf10JNu6VaR0U8P0yd/view?usp=drive_link" },
+  { class: "12", subject: "Hindi", title: "Class 12 Hindi Notes", drivelink: "https://drive.google.com/file/d/1q6hWHjKtiZQ4sm15Xsq4W1EjTsKWfH1Z/view?usp=drive_link" },
+  { class: "12", subject: "English", title: "Class 12 English Notes", drivelink: "https://drive.google.com/file/d/1QQ4GaiarMuQUkgA6dUvRR62ZrQBbRHM7/view?usp=drive_link" }
+]; 
+  // Isi tarah comma (,) laga kar baaki classes ke notes jodte jayein
+];
+
+// 2. Class ke hisaab se filter karne wala function
+function filterNotes() {
+  const selectedClass = document.getElementById('notes-class-select').value;
+  const listDiv = document.getElementById('notes-list');
+  listDiv.innerHTML = "";
+
+  const filtered = selectedClass === "all" 
+    ? notesData 
+    : notesData.filter(item => item.class === selectedClass);
+
+  if (filtered.length === 0) {
+    listDiv.innerHTML = "<p>Is class ke notes jaldi hi upload kiye jayenge.</p>";
+    return;
+  }
+
+  filtered.forEach(note => {
+    listDiv.innerHTML += `
+      <div style="border: 1px solid #ccc; padding: 12px; margin-bottom: 10px; border-radius: 8px;">
+        <h3 style="margin: 0 0 5px 0;">${note.title}</h3>
+        <p style="margin: 0 0 10px 0;">Class: ${note.class} | Subject: ${note.subject}</p>
+        <a href="${note.driveLink}" target="_blank" style="background: #1a237e; color: #fff; padding: 6px 12px; text-decoration: none; border-radius: 5px;">
+          Download / View Notes
+        </a>
+      </div>
+    `;
+  });
+}
+
+// Page load hote hi saare notes dikhane ke liye
+filterNotes();
     <!-- ==================== VIEW: PRACTICE ZONE ==================== -->
     <section id="view-practice" class="view-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
